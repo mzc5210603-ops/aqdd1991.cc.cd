@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISMA · AI 视频提示词工作台</title>
+<meta name="description" content="结构化生成 AI 视频提示词，镜头语言库、风格模板、提示词优化器，适配 Sora / 可灵 / Runway / Pika。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0a16'/><path d='M16 6 L26 16 L16 26 L6 16 Z' fill='none' stroke='%23a855f7' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-inner">
+    <div class="brand"><span class="gem">◆</span><strong>PRISMA</strong><span class="slash">/</span><span class="brand-sub">AI VIDEO PROMPT STUDIO</span></div>
+    <p>把想法变成镜头语言。结构化填写，一键生成专业视频提示词。</p>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="rail">
+    <button class="rail-btn active" data-mod="gen"><span class="rail-ico">✦</span><span>生成器</span></button>
+    <button class="rail-btn" data-mod="shot"><span class="rail-ico">▤</span><span>镜头库</span></button>
+    <button class="rail-btn" data-mod="style"><span class="rail-ico">◈</span><span>风格模板</span></button>
+    <button class="rail-btn" data-mod="opt"><span class="rail-ico">⌁</span><span>优化器</span></button>
+    <div class="rail-foot">SORA · KLING<br>RUNWAY · PIKA</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 生成器 -->
+    <section class="mod active" id="mod-gen">
+      <div class="mod-head"><h1>提示词生成器</h1><p>逐项填写，实时拼装为英文提示词</p></div>
+      <div class="gen-grid">
+        <div class="form-col">
+          <div class="fld"><label>主体 <span>SUBJECT</span></label><input type="text" id="gSubject" placeholder="a young woman in a red dress"></div>
+          <div class="fld"><label>动作 <span>ACTION</span></label><input type="text" id="gAction" placeholder="walking slowly through rain"></div>
+          <div class="fld"><label>场景 <span>SCENE</span></label><input type="text" id="gScene" placeholder="neon-lit Tokyo street at night"></div>
+          <div class="fld"><label>镜头 <span>CAMERA</span></label><input type="text" id="gCamera" placeholder="slow dolly-in, 35mm lens"></div>
+          <div class="fld"><label>光线 <span>LIGHTING</span></label><input type="text" id="gLight" placeholder="cinematic rim light, volumetric fog"></div>
+          <div class="fld"><label>风格 <span>STYLE</span></label><input type="text" id="gStyle" placeholder="cyberpunk, film grain"></div>
+          <div class="fld"><label>氛围 <span>MOOD</span></label><input type="text" id="gMood" placeholder="melancholic, dreamy"></div>
+          <div class="fld"><label>画质 <span>QUALITY</span></label><input type="text" id="gQuality" value="4K, highly detailed, cinematic"></div>
+        </div>
+        <div class="out-col">
+          <div class="out-head"><span>生成结果 / PROMPT</span><button class="cp" id="genCopy">复制</button></div>
+          <div class="prompt-box" id="genOut">填写左侧字段后，提示词将在这里生成</div>
+          <div class="out-head"><span>负面提示词 / NEGATIVE</span><button class="cp" id="negCopy">复制</button></div>
+          <div class="prompt-box neg" id="negOut">low quality, blurry, distorted, watermark, text artifacts</div>
+          <div class="fld"><label>负面提示词（可编辑）</label><input type="text" id="negInput" value="low quality, blurry, distorted, watermark, text artifacts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 镜头库 -->
+    <section class="mod" id="mod-shot">
+      <div class="mod-head"><h1>镜头语言库</h1><p>点击词条即可复制，可直接粘贴到镜头字段</p></div>
+      <div class="lib" id="shotLib"></div>
+    </section>
+
+    <!-- 风格模板 -->
+    <section class="mod" id="mod-style">
+      <div class="mod-head"><h1>风格模板</h1><p>一键把风格、光线、氛围填入生成器</p></div>
+      <div class="tpl-grid" id="tplGrid"></div>
+    </section>
+
+    <!-- 优化器 -->
+    <section class="mod" id="mod-opt">
+      <div class="mod-head"><h1>提示词优化器</h1><p>把简短中文描述扩展为结构化英文提示词</p></div>
+      <div class="fld"><label>原始描述</label><textarea id="optInput" placeholder="例如：一个女孩在雨中奔跑，赛博朋克风格">一个女孩在雨中奔跑，赛博朋克风格</textarea></div>
+      <div class="btn-row"><button class="btn primary" id="optGo">优化为提示词</button><button class="btn" id="optCopy">复制结果</button></div>
+      <div class="fld"><label>优化结果</label><textarea id="optOut" readonly></textarea></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
